@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duhled — Iluminação LED de Alta Performance</title>
+    <meta name="description" content="Duhled: soluções completas em iluminação pública LED, retrofit LED e decoração natalina. Eficiência energética, qualidade e confiança para o seu projeto.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50:  '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        dark: {
+                            900: '#0a0e17',
+                            800: '#0f1629',
+                            700: '#162037',
+                            600: '#1e2d4a',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(34,197,94,0.15)' },
+                            '100%': { boxShadow: '0 0 40px rgba(34,197,94,0.35)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <style>
+        /* ── Base ─────────────────────────────────────────────── */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e17;
+            color: #e2e8f0;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* ── Scrollbar ───────────────────────────────────────── */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f1629; }
+        ::-webkit-scrollbar-thumb { background: #3b82f644; border-radius: 100px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f688; }
+
+        /* ── Glass Card ──────────────────────────────────────── */
+        .glass {
+            background: rgba(15, 22, 41, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(59, 130, 246, 0.08);
+        }
+
+        /* ── Section Reveal ──────────────────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Gradient Borders ────────────────────────────────── */
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.4), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* ── Hero Overlay ────────────────────────────────────── */
+        .hero-overlay {
+            background: linear-gradient(
+                180deg,
+                rgba(10, 14, 23, 0.4) 0%,
+                rgba(10, 14, 23, 0.7) 50%,
+                rgba(10, 14, 23, 1) 100%
+            );
+        }
+
+        /* ── Nav Blur ────────────────────────────────────────── */
+        .nav-blur {
+            background: rgba(10, 14, 23, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* ── Accent Line ─────────────────────────────────────── */
+        .accent-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            border-radius: 100px;
+        }
+
+        /* ── WhatsApp Floating ───────────────────────────────── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 24px rgba(37, 211, 102, 0.35);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 32px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ── Stat Counter ────────────────────────────────────── */
+        .stat-number {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── Image Hover ─────────────────────────────────────── */
+        .img-hover {
+            overflow: hidden;
+        }
+        .img-hover img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-hover:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ── Input Focus ─────────────────────────────────────── */
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        /* ── Particle bg ─────────────────────────────────────── */
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .particles span {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.25);
+            animation: float 8s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- ═══════════════════════════════════════════════════════
+         NAVIGATION
+    ════════════════════════════════════════════════════════ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brand-500 to-brand-400 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-brand-500/25 transition-shadow">
+                        <i data-lucide="zap" class="w-5 h-5 text-dark-900"></i>
+                    </div>
+                    <span class="text-2xl font-display font-bold tracking-tight">
+                        Duh<span class="text-brand-400">led</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Home</a>
+                    <a href="#iluminacao" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Iluminação Pública</a>
+                    <a href="#retrofit" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Retrofit LED</a>
+                    <a href="#natal" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Natal 2026</a>
+                    <a href="#contato" class="ml-2 px-5 py-2.5 rounded-lg bg-brand-500 text-dark-900 text-sm font-semibold hover:bg-brand-400 transition-colors shadow-lg shadow-brand-500/20">
+                        Fale Conosco
+                    </a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button id="menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden nav-blur border-t border-white/5">
+            <div class="px-4 py-4 space-y-1">
+                <a href="#home" class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Home</a>
+                <a href="#iluminacao" class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Iluminação Pública</a>
+                <a href="#retrofit" class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Retrofit LED</a>
+                <a href="#natal" class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Natal 2026</a>
+                <a href="#contato" class="block px-4 py-3 rounded-lg bg-brand-500 text-dark-900 text-sm font-semibold text-center hover:bg-brand-400 transition-colors mt-2">Fale Conosco</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         HERO — HOME
+    ════════════════════════════════════════════════════════ -->
+    <section id="home" class="relative min-h-screen flex items-center">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="img/hero.png" alt="Duhled — Iluminação LED" class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <!-- Floating particles -->
+        <div class="particles">
+            <span style="top:20%;left:10%;animation-delay:0s"></span>
+            <span style="top:60%;left:25%;animation-delay:2s"></span>
+            <span style="top:35%;left:70%;animation-delay:4s"></span>
+            <span style="top:75%;left:85%;animation-delay:1s"></span>
+            <span style="top:15%;left:50%;animation-delay:3s"></span>
+            <span style="top:80%;left:45%;animation-delay:5s"></span>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="max-w-3xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-brand-400 font-medium mb-8 animate-fade-in">
+                    <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                    Soluções LED de Alta Performance
+                </div>
+
+                <!-- Heading -->
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-display font-bold leading-tight mb-6 animate-slide-up">
+                    Iluminamos o
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-300">
+                        futuro da sua cidade
+                    </span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-400 max-w-xl mb-10 animate-slide-up" style="animation-delay:0.2s">
+                    Eficiência energética, qualidade e confiança. Transforme a iluminação do seu projeto com a tecnologia LED mais avançada do mercado.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row gap-4 animate-slide-up" style="animation-delay:0.4s">
+                    <a href="#contato" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-500 text-dark-900 font-semibold text-base hover:bg-brand-400 transition-all shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Solicitar Orçamento
+                    </a>
+                    <a href="#iluminacao" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl glass text-white font-semibold text-base hover:bg-white/10 transition-all">
+                        Conheça Nossos Serviços
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-fade-in" style="animation-delay:1s">
+            <span class="text-xs text-slate-500 uppercase tracking-widest">Scroll</span>
+            <div class="w-6 h-10 rounded-full border-2 border-slate-600 flex justify-center pt-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         STATS BAR
+    ════════════════════════════════════════════════════════ -->
+    <section class="relative z-10 -mt-1 bg-dark-800/80 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <div class="text-3xl sm:text-4xl font-display font-bold stat-number" data-target="500">0+</div>
+                    <p class="text-sm text-slate-500 mt-1">Projetos Entregues</p>
+                </div>
+                <div class="reveal" style="transition-delay:0.1s">
+                    <div class="text-3xl sm:text-4xl font-display font-bold stat-number" data-target="150">0+</div>
+                    <p class="text-sm text-slate-500 mt-1">Cidades Atendidas</p>
+                </div>
+                <div class="reveal" style="transition-delay:0.2s">
+                    <div class="text-3xl sm:text-4xl font-display font-bold stat-number" data-target="70">0%</div>
+                    <p class="text-sm text-slate-500 mt-1">Economia de Energia</p>
+                </div>
+                <div class="reveal" style="transition-delay:0.3s">
+                    <div class="text-3xl sm:text-4xl font-display font-bold stat-number" data-target="10">0+</div>
+                    <p class="text-sm text-slate-500 mt-1">Anos de Experiência</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         ILUMINAÇÃO PÚBLICA
+    ════════════════════════════════════════════════════════ -->
+    <section id="iluminacao" class="relative py-24 sm:py-32 overflow-hidden">
+        <!-- Bg glow -->
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Text -->
+                <div class="reveal">
+                    <div class="accent-line mb-6"></div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mb-6">
+                        Iluminação
+                        <span class="text-brand-400">Pública</span> LED
+                    </h2>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-8">
+                        Soluções completas para modernizar a iluminação das vias públicas da sua cidade. Nossos projetos garantem <strong class="text-white">maior segurança</strong>, <strong class="text-white">economia de até 70%</strong> na conta de energia e <strong class="text-white">durabilidade superior</strong>.
+                    </p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Certificação INMETRO</h4>
+                                <p class="text-slate-500 text-sm">Produtos certificados que atendem todas as normas brasileiras.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Vida útil de 50.000h+</h4>
+                                <p class="text-slate-500 text-sm">LEDs de alta performance com durabilidade comprovada.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="file-text" class="w-4 h-4 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Projetos para Licitações</h4>
+                                <p class="text-slate-500 text-sm">Documentação técnica completa para processos licitatórios.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contato" class="inline-flex items-center gap-2 text-brand-400 font-semibold hover:text-brand-300 transition-colors group">
+                        Solicitar proposta
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Image -->
+                <div class="reveal img-hover rounded-2xl overflow-hidden gradient-border" style="transition-delay:0.2s">
+                    <img src="img/iluminacao.png" alt="Iluminação pública LED" class="w-full h-[400px] sm:h-[500px] object-cover rounded-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         RETROFIT LED
+    ════════════════════════════════════════════════════════ -->
+    <section id="retrofit" class="relative py-24 sm:py-32 overflow-hidden bg-dark-800/40">
+        <!-- Bg glow -->
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image (left on desktop) -->
+                <div class="reveal img-hover rounded-2xl overflow-hidden gradient-border order-2 lg:order-1">
+                    <img src="img/retrofit.png" alt="Retrofit LED" class="w-full h-[400px] sm:h-[500px] object-cover rounded-2xl">
+                </div>
+
+                <!-- Text -->
+                <div class="reveal order-1 lg:order-2" style="transition-delay:0.2s">
+                    <div class="accent-line mb-6"></div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mb-6">
+                        Retrofit
+                        <span class="text-brand-400">LED</span>
+                    </h2>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-8">
+                        Substitua a iluminação convencional pela tecnologia LED sem trocar a luminária inteira. O retrofit é a solução <strong class="text-white">mais inteligente e econômica</strong> para modernizar qualquer espaço.
+                    </p>
+
+                    <!-- Benefits Grid -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="glass rounded-xl p-4 text-center gradient-border">
+                            <div class="text-2xl font-display font-bold stat-number mb-1">70%</div>
+                            <p class="text-xs text-slate-500">Redução na conta de luz</p>
+                        </div>
+                        <div class="glass rounded-xl p-4 text-center gradient-border">
+                            <div class="text-2xl font-display font-bold stat-number mb-1">3x</div>
+                            <p class="text-xs text-slate-500">Maior durabilidade</p>
+                        </div>
+                        <div class="glass rounded-xl p-4 text-center gradient-border">
+                            <div class="text-2xl font-display font-bold stat-number mb-1">Zero</div>
+                            <p class="text-xs text-slate-500">Emissão de UV</p>
+                        </div>
+                        <div class="glass rounded-xl p-4 text-center gradient-border">
+                            <div class="text-2xl font-display font-bold stat-number mb-1">Rápido</div>
+                            <p class="text-xs text-slate-500">Instalação simplificada</p>
+                        </div>
+                    </div>
+
+                    <a href="#contato" class="inline-flex items-center gap-2 text-brand-400 font-semibold hover:text-brand-300 transition-colors group">
+                        Solicitar proposta
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         DECORAÇÃO DE NATAL 2026
+    ════════════════════════════════════════════════════════ -->
+    <section id="natal" class="relative py-24 sm:py-32 overflow-hidden">
+        <!-- Bg glows -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-500/3 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-20 right-20 w-[200px] h-[200px] bg-yellow-400/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-yellow-400 font-medium mb-6">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Natal 2026
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mb-6">
+                    Decoração de
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-brand-400">Natal 2026</span>
+                </h2>
+                <p class="text-slate-400 text-lg">
+                    Transforme a sua cidade em um verdadeiro espetáculo de luzes. Nossos projetos de decoração natalina encantam moradores e turistas, gerando impacto visual e valorização do comércio local.
+                </p>
+            </div>
+
+            <!-- Image Feature -->
+            <div class="reveal img-hover rounded-2xl overflow-hidden gradient-border mb-16">
+                <img src="img/natal.png" alt="Decoração de Natal 2026 Duhled" class="w-full h-[300px] sm:h-[450px] object-cover rounded-2xl">
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass rounded-2xl p-6 gradient-border reveal hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center mb-4">
+                        <i data-lucide="palette" class="w-6 h-6 text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-semibold text-white mb-2">Projetos Personalizados</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Criamos projetos sob medida para a identidade de cada cidade, garantindo originalidade e encanto.
+                    </p>
+                </div>
+                <div class="glass rounded-2xl p-6 gradient-border reveal hover:-translate-y-1 transition-transform" style="transition-delay:0.1s">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="lightbulb" class="w-6 h-6 text-brand-400"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-semibold text-white mb-2">LED de Baixo Consumo</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Decoração deslumbrante com consumo energético até 80% menor que tecnologias convencionais.
+                    </p>
+                </div>
+                <div class="glass rounded-2xl p-6 gradient-border reveal hover:-translate-y-1 transition-transform" style="transition-delay:0.2s">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="wrench" class="w-6 h-6 text-brand-400"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-semibold text-white mb-2">Montagem e Manutenção</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Equipe especializada para instalação, manutenção e desmontagem completa do projeto.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         CONTACT FORM & WHATSAPP
+    ════════════════════════════════════════════════════════ -->
+    <section id="contato" class="relative py-24 sm:py-32 overflow-hidden bg-dark-800/40">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <!-- Left — Info -->
+                <div class="reveal">
+                    <div class="accent-line mb-6"></div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mb-6">
+                        Vamos
+                        <span class="text-brand-400">conversar?</span>
+                    </h2>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-10">
+                        Solicite um orçamento sem compromisso. Nossa equipe está pronta para entender as necessidades do seu projeto e oferecer a melhor solução em iluminação LED.
+                    </p>
+
+                    <!-- Contact Info -->
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl glass flex items-center justify-center gradient-border">
+                                <i data-lucide="phone" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider">Telefone</p>
+                                <p class="text-white font-medium">(11) 97476-8230</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl glass flex items-center justify-center gradient-border">
+                                <i data-lucide="mail" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider">E-mail</p>
+                                <p class="text-white font-medium">eduardo.augusto@duhled.com.br</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl glass flex items-center justify-center gradient-border">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider">Localização</p>
+                                <p class="text-white font-medium">Brasil</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp CTA -->
+                    <a href="https://wa.me/5511974768230?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20Duhled" target="_blank" rel="noopener"
+                       class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#25D366] text-white font-semibold hover:bg-[#20BD5A] transition-all shadow-xl shadow-[#25D366]/20 hover:shadow-[#25D366]/40">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Chamar no WhatsApp
+                    </a>
+                </div>
+
+                <!-- Right — Form -->
+                <div class="reveal glass rounded-2xl p-8 gradient-border" style="transition-delay:0.2s">
+                    <h3 class="text-xl font-display font-semibold text-white mb-6">Enviar Mensagem</h3>
+
+                    <form id="contact-form" class="space-y-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-400 mb-1.5">Nome Completo</label>
+                            <input type="text" id="name" name="name" required placeholder="Seu nome"
+                                   class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-white/10 text-white placeholder-slate-600 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-400 mb-1.5">E-mail</label>
+                            <input type="email" id="email" name="email" required placeholder="seu@email.com"
+                                   class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-white/10 text-white placeholder-slate-600 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-slate-400 mb-1.5">Telefone / WhatsApp</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(11) 97476-8230"
+                                   class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-white/10 text-white placeholder-slate-600 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-slate-400 mb-1.5">Interesse</label>
+                            <select id="subject" name="subject" required
+                                    class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-white/10 text-white text-sm transition-all appearance-none">
+                                <option value="" disabled selected class="text-slate-600">Selecione um serviço</option>
+                                <option value="iluminacao_publica">Iluminação Pública</option>
+                                <option value="retrofit_led">Retrofit LED</option>
+                                <option value="decoracao_natal">Decoração de Natal 2026</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-400 mb-1.5">Mensagem</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Descreva o seu projeto ou necessidade..."
+                                      class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-white/10 text-white placeholder-slate-600 text-sm transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" id="submit-btn"
+                                class="w-full flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-500 text-dark-900 font-semibold text-base hover:bg-brand-400 transition-all shadow-lg shadow-brand-500/20 hover:shadow-brand-500/40">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            Enviar Mensagem
+                        </button>
+                    </form>
+
+                    <!-- Success -->
+                    <div id="form-success" class="hidden mt-6 p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-center">
+                        <i data-lucide="check-circle" class="w-8 h-8 text-brand-400 mx-auto mb-2"></i>
+                        <p class="text-brand-400 font-semibold">Mensagem enviada com sucesso!</p>
+                        <p class="text-slate-500 text-sm mt-1">Entraremos em contato em breve.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════════════════ -->
+    <footer class="border-t border-white/5 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <a href="#home" class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-brand-400 flex items-center justify-center">
+                            <i data-lucide="zap" class="w-4 h-4 text-dark-900"></i>
+                        </div>
+                        <span class="text-xl font-display font-bold">Duh<span class="text-brand-400">led</span></span>
+                    </a>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-md">
+                        Soluções completas em iluminação LED para o setor público e privado. Qualidade, eficiência e inovação para iluminar o futuro.
+                    </p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-display font-semibold text-sm mb-4">Navegação</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#home" class="text-slate-500 text-sm hover:text-brand-400 transition-colors">Home</a></li>
+                        <li><a href="#iluminacao" class="text-slate-500 text-sm hover:text-brand-400 transition-colors">Iluminação Pública</a></li>
+                        <li><a href="#retrofit" class="text-slate-500 text-sm hover:text-brand-400 transition-colors">Retrofit LED</a></li>
+                        <li><a href="#natal" class="text-slate-500 text-sm hover:text-brand-400 transition-colors">Natal 2026</a></li>
+                        <li><a href="#contato" class="text-slate-500 text-sm hover:text-brand-400 transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h4 class="text-white font-display font-semibold text-sm mb-4">Redes Sociais</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-brand-400 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-brand-400 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-brand-400 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-slate-600 text-xs">&copy; 2026 Duhled. Todos os direitos reservados.</p>
+                <p class="text-slate-700 text-xs">Desenvolvido com 💙 e tecnologia LED</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         WHATSAPP FLOATING BUTTON
+    ════════════════════════════════════════════════════════ -->
+    <a href="https://wa.me/5511974768230?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20Duhled" target="_blank" rel="noopener"
+       class="whatsapp-float" aria-label="Fale conosco pelo WhatsApp">
+        <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         SCRIPTS
+    ════════════════════════════════════════════════════════ -->
+    <script>
+        // ── Initialize Lucide Icons ──
+        lucide.createIcons();
+
+        // ── Navbar scroll effect ──
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-blur', 'border-b', 'border-white/5', 'shadow-lg', 'shadow-black/10');
+            } else {
+                navbar.classList.remove('nav-blur', 'border-b', 'border-white/5', 'shadow-lg', 'shadow-black/10');
+            }
+        });
+
+        // ── Mobile menu toggle ──
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ── Scroll reveal ──
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ── Counter animation ──
+        const counterElements = document.querySelectorAll('[data-target]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    const suffix = el.textContent.includes('%') ? '%' : '+';
+                    let current = 0;
+                    const step = Math.ceil(target / 60);
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = current + suffix;
+                    }, 25);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        counterElements.forEach(el => counterObserver.observe(el));
+
+        // ── Form handling ──
+        const form = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const formSuccess = document.getElementById('form-success');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Collect data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Build WhatsApp message
+            const whatsappMsg = encodeURIComponent(
+                `*Nova mensagem via site Duhled*\n\n` +
+                `*Nome:* ${name}\n` +
+                `*E-mail:* ${email}\n` +
+                `*Telefone:* ${phone}\n` +
+                `*Interesse:* ${subject}\n\n` +
+                `*Mensagem:*\n${message}`
+            );
+
+            // Open WhatsApp
+            window.open(`https://wa.me/5511974768230?text=${whatsappMsg}`, '_blank');
+
+            // Show success
+            submitBtn.style.display = 'none';
+            formSuccess.classList.remove('hidden');
+
+            // Reset after 5 seconds
+            setTimeout(() => {
+                form.reset();
+                submitBtn.style.display = 'flex';
+                formSuccess.classList.add('hidden');
+            }, 5000);
+        });
+
+        // ── Smooth scroll for anchor links ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
